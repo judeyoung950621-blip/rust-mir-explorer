@@ -38,7 +38,7 @@ h1 {
   font-size: clamp(1.35rem, 3vw, 1.8rem);
 }
 
-button {
+.compile-controls button {
   border: 0;
   border-radius: 0.5rem;
   padding: 0.65rem 0.9rem;
@@ -49,8 +49,8 @@ button {
   cursor: pointer;
 }
 
-button:hover:not(:disabled) { background: #ffc293; }
-button:disabled { cursor: wait; opacity: 0.65; }
+.compile-controls button:hover:not(:disabled) { background: #ffc293; }
+.compile-controls button:disabled { cursor: wait; opacity: 0.65; }
 
 :focus-visible {
   outline: 2px solid #f3a66c;
@@ -82,14 +82,54 @@ button:disabled { cursor: wait; opacity: 0.65; }
   overflow: hidden;
 }
 
-.panel h2 {
-  margin: 0;
+.panel > h2, .panel-header {
   border-bottom: 1px solid #343740;
   padding: 0.7rem 1rem;
   background: #181a1f;
+}
+
+.panel h2 {
+  margin: 0;
   font-size: 0.875rem;
   font-weight: 650;
 }
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-block: 0.35rem;
+}
+
+.output-switch {
+  display: flex;
+  gap: 0.15rem;
+  border: 1px solid #343740;
+  border-radius: 0.45rem;
+  padding: 0.15rem;
+  background: #13151a;
+}
+
+.output-switch button {
+  border: 0;
+  border-radius: 0.25rem;
+  padding: 0.22rem 0.55rem;
+  background: transparent;
+  color: #b4bac4;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.output-switch button[aria-pressed='true'] {
+  background: #3c2d25;
+  color: #ffd0ad;
+}
+
+.output-switch button[aria-pressed='false']:hover:not(:disabled) { background: #292d36; }
+.output-switch button:disabled { opacity: 0.5; cursor: default; }
 
 .editor, .output {
   min-width: 0;
@@ -110,6 +150,70 @@ button:disabled { cursor: wait; opacity: 0.65; }
 
 .output p { color: #b4bac4; }
 .diagnostics { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.output-graph { overflow: hidden; padding: 0; }
+.graph-message { padding: 0.75rem 1rem; }
+
+.mir-graph {
+  width: 100%;
+  height: 100%;
+  background: #16191f;
+}
+
+.cfg-body, .cfg-block {
+  width: 100%;
+  border: 1px solid #444c58;
+  border-radius: 0.5rem;
+  font-family: ui-monospace, monospace;
+}
+
+.cfg-body {
+  height: 100%;
+  padding: 0.55rem 0.75rem;
+  background: #1c2027;
+  color: #d1d7e0;
+  font-size: 0.75rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cfg-block {
+  padding: 0.45rem 0.6rem;
+  background: #252c36;
+  color: #e5e7eb;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.cfg-instructions {
+  margin-top: 0.25rem;
+  color: #b8c4d3;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cfg-measure {
+  position: absolute;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.cfg-block .react-flow__handle {
+  width: 5px;
+  height: 5px;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  background: #9caec2;
+}
+
+.cfg-block .cfg-back-in { top: 34%; visibility: hidden; }
+.cfg-block .cfg-back-out { top: 66%; visibility: hidden; }
+.cfg-block .cfg-span-in { left: 25%; visibility: hidden; }
 
 @media (max-width: 720px) {
   .panels { grid-template-columns: minmax(0, 1fr); }

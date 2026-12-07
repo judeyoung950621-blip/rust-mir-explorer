@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { compileToMir } from './playground'
-import { RustEditor } from './RustEditor'
+import { compileToMir } from './compiler/playground'
+import { RustEditor } from './editor/RustEditor'
+import { MirOutput, type Compilation } from './output/MirOutput'
 
 const example = `pub fn absolute_value(x: i32) -> i32 {
     if x >= 0 {
@@ -9,11 +10,6 @@ const example = `pub fn absolute_value(x: i32) -> i32 {
         -x
     }
 }`
-
-type Compilation =
-  | { status: 'idle' | 'compiling' }
-  | { status: 'success'; mir: string }
-  | { status: 'error'; diagnostics: string }
 
 const statusLabels = {
   idle: 'Ready',
@@ -62,14 +58,7 @@ export function App() {
           <RustEditor initialSource={example} onChange={setSource} />
         </section>
 
-        <section className="panel" aria-labelledby="output-heading">
-          <h2 id="output-heading">MIR output</h2>
-          <div className="output" tabIndex={0} aria-labelledby="output-heading" role="region">
-            {compilation.status === 'success' && <pre>{compilation.mir}</pre>}
-            {compilation.status === 'error' && <pre className="diagnostics">{compilation.diagnostics}</pre>}
-            {compilation.status === 'idle' && <p>Compile your Rust code to see its MIR here.</p>}
-          </div>
-        </section>
+        <MirOutput compilation={compilation} />
       </div>
     </main>
   )

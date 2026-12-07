@@ -1,6 +1,6 @@
 # Rust MIR Explorer
 
-Rust MIR Explorer is an open-source hobby project for exploring how Rust source code compiles to MIR (Mid-level Intermediate Representation). The local MVP displays the compiler's MIR as text. A future phase will use MIR basic blocks to build an interactive control flow graph (CFG).
+Rust MIR Explorer is an open-source hobby project for exploring how Rust source code compiles to MIR (Mid-level Intermediate Representation). View the compiler's MIR as text or explore its basic blocks in an interactive control flow graph (CFG).
 
 ## Local development
 
@@ -12,6 +12,8 @@ npm run dev
 ```
 
 Open the localhost URL printed by Vite. Compilation runs on the Playground, so local development only needs the frontend toolchain.
+
+Choose **Compile to MIR**, then switch between **Text** and **Graph** in the **MIR output** panel. The graph groups blocks by MIR body and supports panning, zooming, and fitting the view.
 
 Run lint, type checking, and the production build:
 
@@ -39,7 +41,7 @@ The browser sends the editor's source to the public Rust Playground API using `P
 }
 ```
 
-Compilation requires network access and depends on the public service's availability and CORS policy. Direct requests from the default Vite development and preview origins were verified in Chrome. Requests time out after 30 seconds. Source code leaves your browser when you compile, and the format of the displayed MIR can change with Rust compiler releases.
+Compilation requires network access and depends on the public service's availability and CORS policy. Direct requests from the default Vite development and preview origins were verified in Chrome. Requests time out after 30 seconds. Source code leaves your browser when you compile. The graph parses rustc's human-readable MIR, whose format can change with compiler releases. The raw response stays available in **Text**.
 
 ## Hosting
 
@@ -65,12 +67,14 @@ pub fn absolute_value(x: i32) -> i32 {
 }
 ```
 
-### Phase 2 — MIR parsing and CFG visualization
+### Phase 2 — MIR parsing and CFG visualization (complete)
 
 - Parse MIR text into structured basic blocks and derive CFG nodes and edges.
 - Visualize the graph interactively with React Flow (`@xyflow/react`).
+- Add a switch in the **MIR output** panel between the raw MIR text and the interactive CFG for the same compilation result.
 
 ### Later work
 
 - Select a function when the source contains multiple functions.
 - Support additional Rust compiler channels.
+- Deploy the app as a public static site on Cloudflare Pages within the $0 hosting budget.
