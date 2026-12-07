@@ -1,0 +1,117 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  color: #e5e7eb;
+  background: #101114;
+  font-synthesis: none;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.workspace {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 1rem;
+  min-height: 100dvh;
+  padding: clamp(0.875rem, 2.5vw, 2rem);
+}
+
+.toolbar, .compile-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.toolbar {
+  justify-content: space-between;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+}
+
+button {
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  color: #1e1610;
+  background: #f3a66c;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) { background: #ffc293; }
+button:disabled { cursor: wait; opacity: 0.65; }
+
+:focus-visible {
+  outline: 2px solid #f3a66c;
+  outline-offset: 2px;
+}
+
+.status {
+  color: #b4bac4;
+  font-size: 0.875rem;
+}
+
+.status[data-status='success'] { color: #96d5a4; }
+.status[data-status='error'], .diagnostics { color: #ffaaa6; }
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 24rem;
+  border: 1px solid #343740;
+  border-radius: 0.75rem;
+  background: #1e1e1e;
+  overflow: hidden;
+}
+
+.panel h2 {
+  margin: 0;
+  border-bottom: 1px solid #343740;
+  padding: 0.7rem 1rem;
+  background: #181a1f;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.editor, .output {
+  min-width: 0;
+  min-height: 0;
+  contain: size;
+}
+
+.output {
+  overflow: auto;
+  padding: 0.75rem 1rem;
+}
+
+.output p, .output pre {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.output p { color: #b4bac4; }
+.diagnostics { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (max-width: 720px) {
+  .panels { grid-template-columns: minmax(0, 1fr); }
+  .panel { min-height: clamp(16rem, 45dvh, 24rem); }
+}

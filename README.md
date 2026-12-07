@@ -1,44 +1,19 @@
 # Rust MIR Explorer
 
-Rust MIR Explorer is an open-source hobby project for exploring how Rust source code compiles to MIR (Mid-level Intermediate Representation). Phase 1 will display the compiler's MIR as text. A future phase will use MIR basic blocks to build an interactive control flow graph (CFG).
-
-## Project status
-
-Phase 1 is planned. The local development server, application, and browser validation are pending.
-
-## Phase 1: Local MVP
-
-Run Rust MIR Explorer on a local Vite development server and use it in a browser to turn Rust source into MIR text. Vite serves the frontend on localhost. The browser sends compile requests directly to the public Rust Playground API.
-
-- Set up React, TypeScript, and Vite with ESLint and scripts for development, linting, type checking, and production builds.
-- Build a dark, responsive split-panel interface with a Monaco Editor for Rust source, a **Compile to MIR** button, and a read-only MIR output panel.
-- Show compilation progress and clear error messages for Rust compiler diagnostics, HTTP failures, and network timeouts.
-- Keep the Rust Playground client independent of the UI so a future compiler backend can replace it without changing the editor or output panel.
-
-The editor will open with this example:
-
-```rust
-pub fn absolute_value(x: i32) -> i32 {
-    if x >= 0 {
-        x
-    } else {
-        -x
-    }
-}
-```
+Rust MIR Explorer is an open-source hobby project for exploring how Rust source code compiles to MIR (Mid-level Intermediate Representation). The local MVP displays the compiler's MIR as text. A future phase will use MIR basic blocks to build an interactive control flow graph (CFG).
 
 ## Local development
 
-Once the Vite project is scaffolded, use Node.js and npm to install dependencies and start the development server:
+Use Node.js 24 or newer and npm to install dependencies and start the development server:
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
-Open the localhost URL printed by Vite.
+Open the localhost URL printed by Vite. Compilation runs on the Playground, so local development only needs the frontend toolchain.
 
-Run the planned checks and production build with:
+Run lint, type checking, and the production build:
 
 ```sh
 npm run lint
@@ -46,9 +21,11 @@ npm run typecheck
 npm run build
 ```
 
+Vite writes static files to `dist/`. Run `npm run preview` to check that build locally.
+
 ## Rust Playground integration
 
-The browser will send the editor's source to the public Rust Playground API using `POST https://play.rust-lang.org/compile`. The MVP will request MIR for a library crate on stable Rust, in debug mode, with the 2024 edition and tests disabled:
+The browser sends the editor's source to the public Rust Playground API using `POST https://play.rust-lang.org/compile`. The MVP requests MIR for a library crate on stable Rust, in debug mode, with the 2024 edition and tests disabled:
 
 ```json
 {
@@ -62,23 +39,38 @@ The browser will send the editor's source to the public Rust Playground API usin
 }
 ```
 
-Compilation requires network access and depends on the public service's availability and browser CORS policy. Any CORS blocker should be recorded and discussed before adding a proxy or backend.
-
-## Phase 1 completion criteria
-
-- `npm run dev` serves the app locally with the default Rust example loaded in Monaco.
-- **Compile to MIR** sends a direct request from the localhost browser origin, shows progress, and displays the generated MIR in the read-only output panel.
-- Invalid Rust shows compiler diagnostics. HTTP failures and network timeouts show clear errors.
-- The editor and output panel remain usable at narrow and wide viewport sizes.
-- Lint, type checking, and the production build pass. Record any browser checks that could not be run.
+Compilation requires network access and depends on the public service's availability and CORS policy. Direct requests from the default Vite development and preview origins were verified in Chrome. Requests time out after 30 seconds. Source code leaves your browser when you compile, and the format of the displayed MIR can change with Rust compiler releases.
 
 ## Hosting
 
-Static deployment on Cloudflare Pages is a later milestone with a $0 hosting budget. The local MVP will use the public Playground API without embedded credentials. The project scope excludes paid APIs, databases, authentication, and custom server infrastructure. Keep `node_modules` and generated build output out of version control.
+Static deployment on Cloudflare Pages is a later milestone with a $0 hosting budget. The local MVP uses the public Playground API without embedded credentials. Keep `node_modules` and generated build output out of version control.
 
-## Future work
+## Implementation plan
+
+### Phase 1 — Local MVP (complete)
+
+- Serve the React and TypeScript app on localhost with Vite. Use a responsive split layout with a Monaco Rust editor and a read-only MIR output panel.
+- Send **Compile to MIR** requests directly to Rust Playground through a client module independent of the UI. Show compilation status, compiler diagnostics, HTTP and network errors, and timeouts.
+- Verify lint, type checking, and the production build. Test successful compilation, compiler errors, and CORS from localhost in Chrome.
+
+The editor opens with this example:
+
+```rust
+pub fn absolute_value(x: i32) -> i32 {
+    if x >= 0 {
+        x
+    } else {
+        -x
+    }
+}
+```
+
+### Phase 2 — MIR parsing and CFG visualization
 
 - Parse MIR text into structured basic blocks and derive CFG nodes and edges.
 - Visualize the graph interactively with React Flow (`@xyflow/react`).
+
+### Later work
+
 - Select a function when the source contains multiple functions.
 - Support additional Rust compiler channels.
